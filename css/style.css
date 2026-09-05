@@ -919,7 +919,7 @@ body.is-user .sidebar-bottom {
   display: block;
   font-size: 11px;
   color: var(--text);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .category-filter-count,
 .category-filter-chip b {
@@ -962,7 +962,7 @@ body.is-user .sidebar-bottom {
   min-width: 0;
   font-size: 10px;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .category-filter-all:hover,
 .category-filter-chip:hover {
@@ -1953,7 +1953,7 @@ button,a,input,select {
   min-width: 0;
 }
 .product-card strong,.sale-mini .name,.cart-item strong,.contributor-item strong {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .modal-backdrop {
   overflow: auto;
@@ -2511,7 +2511,7 @@ html[data-theme="dark"] {
 }
 
 .breadcrumb strong {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 
@@ -3418,7 +3418,7 @@ body.is-admin .customer-history-panel, body.is-admin .customer-developer-card { 
   min-width: 0;
 }
 .customer-history-items {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .history-edit-area {
   min-width: 0;
@@ -3434,7 +3434,7 @@ body.is-admin .customer-history-panel, body.is-admin .customer-developer-card { 
   padding: 0 10px;
   justify-content: center;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   border: 1px solid var(--line);
   background: var(--surface-2);
   border-radius: 11px;
@@ -3449,7 +3449,7 @@ body.is-admin .customer-history-panel, body.is-admin .customer-developer-card { 
 .history-edit-area .secondary-button {
   min-height: 36px;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .compact-history-empty {
   min-height: 160px;
@@ -3632,7 +3632,7 @@ html[data-theme="dark"] .checkout-edit-price-card {
 html,
 body {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 button,
@@ -3651,7 +3651,7 @@ h5,
 h6,
 th,
 td {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 
@@ -3698,14 +3698,14 @@ a {
 .profile-chip strong,
 .profile-chip small {
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 
 .table-wrap th,
 .table-wrap td {
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   word-break: normal;
   vertical-align: top;
 }
@@ -3727,11 +3727,11 @@ a {
 .category-filter-copy,
 .category-filter-chip > span:nth-child(2) {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .customer-history-items {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 700px) {
