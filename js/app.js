@@ -161,13 +161,17 @@ function refreshAccessUI() {
   const inventoryNav = document.querySelector('[data-view="inventory"]');
   const salesNav = document.querySelector('[data-view="sales"]');
   const historyNav = document.querySelector('[data-view="history"]');
-  const catalogNav = document.querySelector('[data-view="catalog"]');
+  const catalogTriggers = document.querySelectorAll('[data-view="catalog"]');
   const salesLabel = salesNav?.querySelector('span:not(.nav-count)');
   if (salesLabel) salesLabel.textContent = admin ? 'Kasir' : 'Keranjang';
   if (inventoryNav) inventoryNav.hidden = !admin;
   if (salesNav) salesNav.hidden = !admin;
   if (historyNav) historyNav.hidden = !admin;
-  if (catalogNav) catalogNav.hidden = admin;
+  catalogTriggers.forEach((trigger) => {
+    trigger.hidden = admin;
+    if (trigger instanceof HTMLButtonElement) trigger.disabled = admin;
+    trigger.setAttribute('aria-hidden', String(admin));
+  });
 
   const resetButton = $('#resetData');
   if (resetButton) {
@@ -620,7 +624,7 @@ function setView(view) {
   };
 
   if (!isAdmin() && view !== 'catalog') view = 'catalog';
-  if (isAdmin() && view === 'catalog') view = 'sales';
+  if (isAdmin() && view === 'catalog') return;
   const page = $(`#view-${view}`);
   if (!page) return;
 
@@ -1902,6 +1906,7 @@ function bindNavigation() {
     if (!viewTrigger) return;
 
     event.preventDefault();
+    if (isAdmin() && viewTrigger.dataset.view === 'catalog') return;
     setView(viewTrigger.dataset.view);
   });
 
