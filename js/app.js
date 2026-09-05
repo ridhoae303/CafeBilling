@@ -279,8 +279,8 @@ function handleAuthNavigation() {
   if (isAdmin()) {
     setAdminSession(false);
     closeProductModal();
-    setView('dashboard');
     showToast('Sesi admin ditutup', 'log-out');
+    returnToPublicHome();
     return;
   }
   openLoginModal('mengakses dashboard admin');
@@ -2053,9 +2053,9 @@ function bindDeveloper() {
 
 function bindReset() {
   $('#resetData').addEventListener('click', () => {
-    if (!requireAdmin('mereset data demo')) return;
+    if (!requireAdmin('meriset data')) return;
     openConfirmModal({
-      title: 'Reset Data Demo',
+      title: 'Riset Data',
       message: 'Produk, stok, keranjang, dan riwayat transaksi akan dikembalikan ke data awal.',
       confirmLabel: 'Reset Data',
       danger: true,
@@ -2210,7 +2210,7 @@ function bindProductSelection() {
   const selector = '.product-card[data-action="add-to-cart"], .catalog-card[data-action="add-customer-cart"]';
   let timer = null; let longPressed = false;
   const clearPress = () => { if (timer) { clearTimeout(timer); timer = null; } };
-  document.addEventListener('pointerdown', (event) => { const card = event.target.closest(selector); if (!card || card.getAttribute('aria-disabled') === 'true') return; longPressed=false; clearPress(); timer=setTimeout(()=>{ longPressed=true; const image=card.querySelector('img'); if(image) openImagePreview(image.currentSrc || image.src, image.alt || 'Image Preview'); },3500); }, true);
+  document.addEventListener('pointerdown', (event) => { const card = event.target.closest(selector); if (!card || card.getAttribute('aria-disabled') === 'true') return; longPressed=false; clearPress(); timer=setTimeout(()=>{ longPressed=true; const image=card.querySelector('img'); if(image) openImagePreview(image.currentSrc || image.src, image.alt || 'Image Preview'); },2000); }, true);
   ['pointerup','pointercancel','pointerleave'].forEach((name)=>document.addEventListener(name, clearPress, true));
   document.addEventListener('contextmenu', (event) => {
     if (event.target.closest(selector)) event.preventDefault();
