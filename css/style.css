@@ -1830,7 +1830,7 @@ body.preview-open {
   color: #fff;
 }
 .image-preview-head .eyebrow {
-  color: #95a2b6;
+  color: #ffffff;
 }
 .image-preview-stage {
   display: grid;
@@ -1850,7 +1850,7 @@ body.preview-open {
 }
 .image-preview-caption {
   padding: 0 18px 18px;
-  color: #aab5c6;
+  color: #ffffff;
   font-size: 11px;
   text-align: center;
 }
