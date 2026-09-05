@@ -2269,7 +2269,10 @@ function handleAdminRoute() {
     window.setTimeout(() => openLoginModal('mengakses halaman Admin'), 80);
     return true;
   }
-  setView('dashboard');
+  const savedView = getSavedView();
+  const allowedAdminViews = ['dashboard', 'inventory', 'sales', 'history', 'developer'];
+  const targetView = allowedAdminViews.includes(savedView) ? savedView : 'dashboard';
+  setView(targetView);
   return true;
 }
 
@@ -2295,7 +2298,9 @@ function boot() {
   window.setInterval(updateClock, 1000);
 
   const savedView = getSavedView();
-  const firstView = isAdmin() ? ((['dashboard','inventory','sales','history','developer'].includes(savedView)) ? savedView : 'dashboard') : 'catalog';
+  const firstView = isAdmin()
+    ? ((['dashboard','inventory','sales','history','developer'].includes(savedView)) ? savedView : 'dashboard')
+    : 'catalog';
   setView(firstView);
   handleAdminRoute();
   renderCustomerCart();
